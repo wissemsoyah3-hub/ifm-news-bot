@@ -1,0 +1,67 @@
+{
+  "mode": "bulletin",
+  "tunisia_per_post": 3,
+  "world_per_post": 2,
+  "min_stories": 1,
+  "max_age_hours": 6,
+  "utc_offset_hours": 1,
+  "links_in_bulletin": true,
+  "include_summary": false,
+  "summary_max_chars": 220,
+  "graph_api_version": "v27.0",
+
+  "text": {
+    "header": "🎙️ IFM NEWS | Le point de {hour}",
+    "tunisia_title": "🇹🇳 TUNISIE",
+    "world_title": "🌍 MONDE",
+    "bullet": "▪️",
+    "footer": "📻 Restez à l'écoute de Radio IFM 100.6 FM",
+    "hashtags": "#IFM #Tunisie #Actualité #News"
+  },
+
+  "blocked_keywords": [],
+
+  "sources": {
+    "tunisia": [
+      {
+        "name": "IFM (site officiel)",
+        "url": "https://www.ifm.tn/fr/rss",
+        "priority": 10,
+        "enabled": false,
+        "_note": "Put IFM's real RSS URL here and set enabled=true - your own stories get top priority."
+      },
+      {
+        "name": "Google News - Tunisie (FR)",
+        "url": "https://news.google.com/rss/search?q=Tunisie+when:6h&hl=fr&gl=TN&ceid=TN:fr",
+        "priority": 0,
+        "enabled": true
+      },
+      {
+        "name": "Google News - تونس (AR)",
+        "url": "https://news.google.com/rss/search?q=%D8%AA%D9%88%D9%86%D8%B3+when:6h&hl=ar&gl=TN&ceid=TN:ar",
+        "priority": 0,
+        "enabled": false
+      }
+    ],
+    "world": [
+      {
+        "name": "France 24",
+        "url": "https://www.france24.com/fr/rss",
+        "priority": 1,
+        "enabled": true
+      },
+      {
+        "name": "RFI",
+        "url": "https://www.rfi.fr/fr/rss",
+        "priority": 0,
+        "enabled": true
+      },
+      {
+        "name": "BBC Arabic",
+        "url": "https://feeds.bbci.co.uk/arabic/rss.xml",
+        "priority": 0,
+        "enabled": false
+      }
+    ]
+  }
+}
