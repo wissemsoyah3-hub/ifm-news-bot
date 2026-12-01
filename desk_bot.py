@@ -119,6 +119,36 @@ def clean_title(t):
 
 
 # ------------------------------------------------------------------ workflow
+def ai_write(it):
+    """Ask Claude to write an IFM headline + caption in its own words. Falls back to the feed title."""
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    fallback = {"headline": clean_title(it["title"]), "caption": clean_title(it["title"])}
+    if not key:
+        return fallback
+    prompt = (
+        "أنت محرر في إذاعة IFM التونسية. اعتمادًا فقط على المعلومات التالية، اكتب بأسلوبك الخاص "
+        "وبالعربية الفصحى المبسطة:\n"
+        "1) عنوانًا قصيرًا (8 إلى 12 كلمة) للتصميم.\n"
+        "2) نصًا للمنشور من جملتين أو ثلاث جمل، محايدًا ودقيقًا.\n"
+        "لا تنسخ الصياغة الأصلية، ولا تضف أي معلومة غير موجودة أدناه، ولا تذكر اسم المصدر.\n"
+        'أجب بصيغة JSON فقط: {"headline": "...", "caption": "..."}\n\n'
+        f"العنوان: {it['title']}\nالملخص: {it.get('summary', '')[:1200]}"
+    )
+    body = json.dumps({"model": os.environ.get("CLAUDE_MODEL", "claude-haiku-5-5"), "max_tokens": 600,
+                       "messages": [{"role": "user", "content": prompt}]}).encode()
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
+        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            text = json.loads(r.read())["content"][0]["text"]
+        data = json.loads(text[text.index("{"): text.rindex("}") + 1])
+        if data.get("headline") and data.get("caption"):
+            return {"headline": data["headline"].strip(), "caption": data["caption"].strip()}
+    except Exception as e:
+        log("AI writer error:", e)
+    return fallback
+
+
 def propose(s):
     news = autopost.collect(DESK_CFG)
     pool = autopost.unseen(news["tunisia"], s, 1) or autopost.unseen(news["world"], s, 1)
@@ -127,12 +157,14 @@ def propose(s):
         tg("sendMessage", chat_id=s["chat_id"], text="ℹ️ لا توجد أخبار جديدة حاليًا.")
         return
     it = pool[0]
-    s["pending"] = {"id": it["id"], "title": it["title"], "headline": clean_title(it["title"]),
+    w = ai_write(it)
+    s["pending"] = {"id": it["id"], "title": it["title"], "headline": w["headline"], "caption": w["caption"],
                     "link": it["link"], "source": it["source"], "category": it["category"],
                     "preview": None}
     tg("sendMessage", chat_id=s["chat_id"], disable_web_page_preview=True,
        text=(f"📰 خبر جديد ({'تونس' if it['category'] == 'tunisia' else 'العالم'})\n\n"
              f"العنوان المقترح:\n{s['pending']['headline']}\n\n"
+             f"نص المنشور:\n{s['pending']['caption']}\n\n"
              "📷 أرسل صورة لهذا الخبر.\n✏️ أو أرسل نصًا لتعديل العنوان.\n/next لخبر آخر"),
        reply_markup={"inline_keyboard": [[{"text": "⏭ تخطي", "callback_data": "skip"}]]})
 
@@ -143,7 +175,7 @@ def make_preview(s):
     render.render(p["photo"], p["headline"], out)
     p["preview"] = str(out)
     tg("sendPhoto", files={"photo": ("preview.jpg", out.read_bytes())}, chat_id=s["chat_id"],
-       caption=f"{p['headline']}\n\n{HASHTAGS}\n\nهل أنشر هذا على صفحة IFM News؟",
+       caption=f"{p.get('caption') or p['headline']}\n\n{HASHTAGS}\n\nهل أنشر هذا على صفحة IFM News؟",
        reply_markup={"inline_keyboard": [[{"text": "✅ نشر", "callback_data": "post"},
                                           {"text": "❌ إلغاء", "callback_data": "skip"}]]})
 
@@ -166,7 +198,7 @@ def handle(s, u):
         if not s["pending"]:
             return
         if cq["data"] == "post" and s["pending"].get("preview"):
-            caption = f"{s['pending']['headline']}\n\n{HASHTAGS}"
+            caption = f"{s['pending'].get('caption') or s['pending']['headline']}\n\n{HASHTAGS}"
             res = fb_post_photo(s["pending"]["preview"], caption)
             if "error" in res:
                 tg("sendMessage", chat_id=s["chat_id"], text=f"⚠️ فشل النشر:\n{res['error'][:500]}")
