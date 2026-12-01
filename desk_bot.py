@@ -109,6 +109,11 @@ def save(s):
     STATE.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def source_name(it):
+    m = re.search(r"\s+[-–|]\s+([^-–|]{2,40})$", it["title"])
+    return m.group(1).strip() if m else it["source"]
+
+
 def clean_title(t):
     return re.sub(r"\s+[-–|]\s+[^-–|]{2,40}$", "", t).strip()   # drop " - Source name"
 
@@ -128,7 +133,7 @@ def propose(s):
     tg("sendMessage", chat_id=s["chat_id"], disable_web_page_preview=True,
        text=(f"📰 خبر جديد ({'تونس' if it['category'] == 'tunisia' else 'العالم'})\n\n"
              f"العنوان المقترح:\n{s['pending']['headline']}\n\n"
-             f"المصدر: {it['source']}\n{it['link']}\n\n"
+             f"المصدر: {source_name(it)}\n\n"
              "📷 أرسل صورة لهذا الخبر.\n✏️ أو أرسل نصًا لتعديل العنوان.\n/next لخبر آخر"),
        reply_markup={"inline_keyboard": [[{"text": "⏭ تخطي", "callback_data": "skip"}]]})
 
