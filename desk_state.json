@@ -1,7 +1,16 @@
 {
  "chat_id": 9200883628,
  "offset": 82521057,
- "pending": null,
+ "pending": {
+  "id": "fd0abe99ac1a25df",
+  "title": "وزارة الصحة والدنمارك تبحثان إعداد مذكرة تفاهم تحدّد أولويات التعاون - diwanfm.net",
+  "headline": "وزارة الصحة والدنمارك تبحثان إعداد مذكرة تفاهم تحدّد أولويات التعاون",
+  "caption": "وزارة الصحة والدنمارك تبحثان إعداد مذكرة تفاهم تحدّد أولويات التعاون",
+  "link": "https://news.google.com/rss/articles/CBMiywRBVV95cUxPS2ZyREMwS3dUdWY2dldKWUdCQVJTRi1OYlV0d3dRXzM0MmNGVzVYZGRUeXpSa0VpcEVNM1BrQm4zYlF3bjFGUGNTbHBVMTk5VVdTRF94WXo4eV9pNEE1cDVib3Iwd3YwZzFDN2twc294T210R0tKNjN0WVBKUC1nX09FMlR3cF8tZElVcjdVNUsyeExFeFNqdllfYmYza3BLbHFuMXNadVY5YTZmek9TQ1o5QTluLUlFUDNyN29sNERzNUw5bHlxY2M0QThqSGVPV2RXMFBhQURYc2pZZnpQY3RDTmdsRl94MlA1bm1EVUE3UEg4UWEzcFV4M0htUzFqWnRhdUYzQTF0a1hST3JLck9Heko2cUJuVGpObnRoOHFibVZvbnJlZE9nanFvZTVrZ2dVYjJRdWxWYzFrWFY4Z3ctYjVtQnRKaW9XLVViOHo2Q2h0OWF1RUxRZEt4THJ2SkQyQWRLb0hNVXhROWN5VHNBWk1QUHp1TFQ0S3F1dUM0N3IwMTc3WllEWVRETDlHZ2NRdTk1bEtYSm9xVHpFYVZERmljYnZXOFFsc3NvYlRyRlJMSWg4aWtJakpwdTk5Qk1Ea285emIzVDZWdmtYejhYeUw2R2w3NGhmbzRSd0N0eTZWZ2FnZm5aYWhEaWtBUEg5WkRBUEFUUnZuTkpIM2ZMcTROaktuUXJUS29ucW1SVndYWFA3Y241S09xVVNOVnFoWXBmSUNnN252T01tNUNONDNNZWhkRHZqbnl1eEQ2aVd6Mlg2eEc5QQ?oc=5",
+  "source": "Google News تونس",
+  "category": "tunisia",
+  "preview": null
+ },
  "posted_ids": [
   "683179e7e536bf7f",
   "45e4231594a7a582",
@@ -43,5 +52,5 @@
    "fb_id": null
   }
  ],
- "last_proposal": 1796151528.0592842
+ "last_proposal": 1796158905.4615903
 }
